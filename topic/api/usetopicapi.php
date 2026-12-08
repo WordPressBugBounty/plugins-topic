@@ -23,7 +23,7 @@ class UseTopicAPI {
        $this->username = $username;
        $this->password = $password;
 
-       $url = $this->apiUrl . 'login?email='.urlencode( $this->username ).'&password='.urlencode( $this->password );
+       $url = $this->apiUrl . 'login';
        return $response = $this->useTopicAuthCurl( $url );
 
 
@@ -79,7 +79,12 @@ class UseTopicAPI {
 		  CURLOPT_TIMEOUT => 0,
 		  CURLOPT_FOLLOWLOCATION => true,
 		  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-		  CURLOPT_CUSTOMREQUEST => 'GET',
+		  CURLOPT_CUSTOMREQUEST => 'POST',
+		  CURLOPT_POSTFIELDS => wp_json_encode(array(
+		      'email' => $this->username,
+		      'password' => $this->password,
+		  )),
+		  CURLOPT_HTTPHEADER => array('Content-Type: application/json'),
 		));
 
 		$response = curl_exec( $curl );
